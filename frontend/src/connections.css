@@ -1,0 +1,269 @@
+.student-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.student-card > p {
+  min-height: 0;
+  overflow-wrap: anywhere;
+}
+
+.student-card h3 {
+  overflow-wrap: anywhere;
+}
+
+.student-avatar {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  font-size: 13px;
+}
+
+.student-email {
+  color: #64708a !important;
+  font-size: 12px !important;
+  overflow-wrap: anywhere;
+}
+
+.student-academics {
+  color: #5366d6 !important;
+  font-size: 11px !important;
+}
+
+.student-bio {
+  color: #667187 !important;
+}
+
+.student-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.student-actions > button,
+.student-actions > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: 34px;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.status-badge,
+.count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #eff1ff;
+  color: #5366d6;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 5px 9px;
+  white-space: nowrap;
+}
+
+.count-badge {
+  min-width: 25px;
+  background: #f0f2f7;
+  color: #637087;
+}
+
+.connection-section {
+  min-width: 0;
+}
+
+.connection-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.connection-card {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid #eef0f5;
+}
+
+.connection-card:last-child {
+  border-bottom: 0;
+}
+
+.connection-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.connection-info b,
+.connection-info small {
+  overflow-wrap: anywhere;
+}
+
+.connection-info b {
+  color: #27334a;
+  font-size: 12px;
+}
+
+.connection-info small {
+  color: #8a94a7;
+  font-size: 10px;
+}
+
+.connection-card .student-actions {
+  justify-content: flex-end;
+  padding-top: 0;
+}
+
+.compact-empty {
+  padding: 25px 12px;
+  background: #fbfcfe;
+}
+
+.student-empty {
+  grid-column: 1 / -1;
+}
+
+.student-empty p {
+  max-width: 520px;
+  margin: 8px auto 0;
+  line-height: 1.6;
+}
+
+.success-message {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #eaf8f2;
+  color: #197a5c;
+  font-size: 12px;
+}
+
+.skeleton-card {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.skeleton-avatar,
+.skeleton-line,
+.skeleton-button {
+  display: block;
+  border-radius: 7px;
+  background: linear-gradient(90deg, #eef1f6 25%, #f7f8fb 40%, #eef1f6 65%);
+  background-size: 300% 100%;
+  animation: connection-skeleton 1.4s ease infinite;
+}
+
+.skeleton-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+.skeleton-line {
+  width: 68%;
+  height: 10px;
+}
+
+.skeleton-line.wide {
+  width: 88%;
+  height: 13px;
+}
+
+.skeleton-line.short {
+  width: 46%;
+}
+
+.skeleton-button {
+  width: 100px;
+  height: 33px;
+  margin-top: 8px;
+}
+
+.connection-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 0;
+}
+
+.profile-loading {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 620px;
+  margin: 20px auto;
+}
+
+.student-profile {
+  max-width: 720px;
+  margin: 20px auto;
+  overflow-wrap: anywhere;
+}
+
+.student-profile .profile-avatar {
+  width: 64px;
+  height: 64px;
+  margin: 22px 0 12px;
+  font-size: 18px;
+}
+
+.student-profile h1 {
+  margin: 0;
+  font: 800 24px Manrope;
+}
+
+.student-profile h3 {
+  margin: 22px 0 7px;
+  font: 700 14px Manrope;
+}
+
+.student-profile p {
+  color: #667187;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+@keyframes connection-skeleton {
+  to {
+    background-position: -150% 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .connection-card {
+    grid-template-columns: 38px minmax(0, 1fr);
+  }
+
+  .connection-card .student-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+
+  .student-actions > button,
+  .student-actions > a {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-avatar,
+  .skeleton-line,
+  .skeleton-button {
+    animation: none;
+  }
+}
