@@ -230,9 +230,8 @@ function Auth({ onLogin }: { onLogin: (u: User) => void }) {
     <div className="auth">
       <div className="auth-art">
         <div className="brand">
-          <span className="brand-icon"><GraduationCap /></span>
-          StudyCircle
-        </div>
+          <img src="/studycircle-logo.png" alt="StudyCircle" className="brand-logo" />
+         </div>
         <h1>Better together.<br /><em>Learn together.</em></h1>
         <p>Your campus community for sharing knowledge and making progress together.</p>
       </div>
