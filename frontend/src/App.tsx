@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import { Client } from '@stomp/stompjs'
 import SockJS from 'sockjs-client'
+import { DemoApp, DEMO_MODE_KEY, isDemoMode } from './demo'
 
 type User = {
   id: number
@@ -184,19 +185,24 @@ function Auth({ onLogin }: { onLogin: (u: User) => void }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
+  const [submitting, setSubmitting] = useState(false)
+  const [backendUnavailable, setBackendUnavailable] = useState(false)
   const nav = useNavigate()
   const { token: inviteToken } = useParams()
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
     setError('')
+    setBackendUnavailable(false)
+    setSubmitting(true)
 
     try {
       const response = await api.post(
         '/auth/' + mode,
         mode === 'login'
           ? { email, password }
-          : { name, email, password }
+          : { name, email, password },
+        { timeout: 15000 }
       )
 
       setToken(response.data.token)
@@ -219,11 +225,24 @@ function Auth({ onLogin }: { onLogin: (u: User) => void }) {
         nav('/')
       }
     } catch (error: any) {
-      setError(
-        error.response?.data?.error ||
-        'Unable to authenticate. Please check your details.'
-      )
+      if (!error.response) {
+        setError('Backend is waking up. Please retry in a moment.')
+        setBackendUnavailable(true)
+      } else {
+        setError(
+          error.response?.data?.error ||
+          'Unable to authenticate. Please check your details.'
+        )
+      }
+    } finally {
+      setSubmitting(false)
     }
+  }
+
+  const enterDemo = () => {
+    clearToken()
+    localStorage.setItem(DEMO_MODE_KEY, 'true')
+    nav('/')
   }
 
   return (
@@ -277,11 +296,38 @@ function Auth({ onLogin }: { onLogin: (u: User) => void }) {
           />
         </label>
 
-        {error && <div className="error">{error}</div>}
+        {error && (
+          <div className="auth-error">
+            <div className="error">{error}</div>
+            {mode === 'login' && backendUnavailable && (
+              <button
+                type="button"
+                className="outline-btn retry-btn"
+                onClick={() => void submit({ preventDefault: () => undefined } as FormEvent)}
+              >
+                Retry
+              </button>
+            )}
+          </div>
+        )}
 
-        <button className="primary full">
-          {mode === 'login' ? 'Sign in' : 'Create account'}
+        <button className="primary full" disabled={submitting}>
+          {submitting
+            ? 'Please wait...'
+            : mode === 'login'
+              ? 'Sign in'
+              : 'Create account'}
         </button>
+
+        {mode === 'login' && (
+          <>
+            <div className="auth-divider"><span>or</span></div>
+            <button type="button" className="demo-login-btn" onClick={enterDemo}>
+              <span>Explore Demo</span>
+              <small>Instant access - no account or backend required</small>
+            </button>
+          </>
+        )}
 
         <p className="switch">
           {mode === 'login'
@@ -309,6 +355,11 @@ function App() {
   const nav = useNavigate()
 
   useEffect(() => {
+    if (isDemoMode()) {
+      setLoading(false)
+      return
+    }
+
     if (!localStorage.getItem('sc_token')) {
       setLoading(false)
       return
@@ -337,6 +388,17 @@ function App() {
 
   if (loading) {
     return <div className="loading">Loading StudyCircle...</div>
+  }
+
+  if (isDemoMode()) {
+    return (
+      <DemoApp onExit={() => {
+        localStorage.removeItem(DEMO_MODE_KEY)
+        clearToken()
+        setUser(null)
+        nav('/')
+      }} />
+    )
   }
 
   if (!user) {
